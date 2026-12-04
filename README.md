@@ -1,6 +1,6 @@
 # The Hearth of Ideas (#22)
 
-Hearth is a Windows desktop room for keeping track of work across local models and coding agents. The bookcase connects tools. The chest records task history. The window looks out onto the exterior. Settings turn into objects rather than a toolbar.
+Hearth is a Windows desktop room for keeping track of work across local models and coding agents. The bookcase connects tools. The chest records task history. The exterior is temporarily disabled; the room itself is unchanged. Settings turn into objects rather than a toolbar.
 
 ## Build and run on Windows
 
@@ -17,8 +17,8 @@ No model or provider account is required to open the room or try the archive exa
 ## Try it
 
 - **Bookcase → Connect Apps:** choose a supported entry and click **Connect**. Use the existing tool or session when Hearth recognizes it; ambiguous or manual choices are not shown as a failed connection. Local inference opens the Grok panel. The regular DSH profile uses loopback port 3080.
-- **Chest → Sessions:** load the marked sample trail, checkpoint it, and restore a separate local draft. Rename it and Undo to see the original and inverse records. Nothing replays an external agent action.
-- **Window:** click the glass to enter the exterior, and use the return marker to get back to the same room.
+- **Chest → Sessions:** load the marked sample trail, checkpoint it, and restore a separate local draft. Rename it and Undo to see the original and inverse records. Nothing replays an external agent action. Ordinary Pi turns are listed under Recent session events, without any prompt or answer. See the release notes for observer upgrade steps.
+- **Window:** exterior navigation is disabled in this release.
 - **Fireplace** opens the focus timer. **Penguin's desk** opens the journal.
 
 ## Development checks

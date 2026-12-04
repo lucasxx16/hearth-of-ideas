@@ -37,6 +37,23 @@ function watch(root, url, windowKey) {
   };
 }
 
+// Archive a coarse lifecycle only. Do not read or persist the user's prompt,
+ // model output, workspace name, provider credentials, or terminal transcript.
+function taskReceipt(root) {
+  const dir = join(root, "action-inbox");
+  const id = "pi-task-" + randomUUID();
+  const dest = join(dir, id + ".json");
+  const tmp = dest + ".tmp";
+  return (state) => {
+    try {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(tmp, JSON.stringify({ schema: 1, id, app: "pi", title: "Pi task",
+        url: "", state, updated_at: Date.now() }), { flag: "wx" });
+      renameSync(tmp, dest);
+    } catch { try { rmSync(tmp, { force: true }); } catch {} }
+  };
+}
+
 export default function (pi) {
   const root = process.env.HEARTH_PI_RECEIPT_ROOT;
   if (!root || !isAbsolute(root)) return;
@@ -48,6 +65,7 @@ export default function (pi) {
   const leaseDir = join(root, "pi-motion");
   const lease = join(leaseDir, leaseId + ".json");
   let phase = "idle", at = Date.now(), sawAgentEnd = false, goodEnd = false, live = false;
+  let recordTask = null, taskEnd = "task_unconfirmed";
   const publish = () => {
     const tmp = lease + ".tmp";
     try {
@@ -58,15 +76,27 @@ export default function (pi) {
   };
   const move = next => { phase = next; at = Date.now(); if (live) publish(); };
   let pulse;
-  pi.on("session_start", () => { live = true; if (!pulse) { pulse = setInterval(publish, 3000); pulse.unref(); } move("idle"); });
-  pi.on("agent_start", () => { sawAgentEnd = false; goodEnd = false; move("busy"); });
+  pi.on("session_start", () => { live = true; if (!pulse) { pulse = setInterval(() => { publish(); recordTask?.("task_started"); }, 3000); pulse.unref(); } move("idle"); });
+  pi.on("agent_start", () => {
+    recordTask?.("task_unconfirmed");
+    recordTask = taskReceipt(root);
+    recordTask("task_started");
+    taskEnd = "task_unconfirmed";
+    sawAgentEnd = false; goodEnd = false; move("busy");
+  });
   pi.on("agent_end", event => {
     sawAgentEnd = true;
     const last = event.messages.findLast(message => message.role === "assistant");
     goodEnd = last?.stopReason === "stop" || last?.stopReason === "length";
+    taskEnd = goodEnd ? "task_completed" : last?.stopReason === "error" ? "task_failed" :
+      last?.stopReason === "aborted" ? "task_cancelled" : "task_unconfirmed";
   });
-  pi.on("agent_settled", () => { if (phase === "busy") move(sawAgentEnd && goodEnd ? "done" : "idle"); });
+  pi.on("agent_settled", () => {
+    recordTask?.(taskEnd); recordTask = null;
+    if (phase === "busy") move(sawAgentEnd && goodEnd ? "done" : "idle");
+  });
   pi.on("session_shutdown", () => {
+    recordTask?.(taskEnd); recordTask = null;
     for (const stop of active) stop("disconnected"); active.clear();
     live = false; clearInterval(pulse); pulse = undefined;
     try { rmSync(lease, { force: true }); } catch {}

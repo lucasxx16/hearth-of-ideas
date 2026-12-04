@@ -39,14 +39,3 @@ export function fishLayout(connections:readonly FishConnection[],actions:readonl
  });
  return [...waiting,...idle];
 }
-export const launchableFish=(app:FishApp)=>app==='pi'||app==='dsh'||app==='claude-code';
-export const fishBindingKey='hearth.v1.fishBindings';
-export function loadFishBindings():FishApp[]{
- try{const values:unknown=JSON.parse(localStorage.getItem(fishBindingKey)??'[]');
- return Array.isArray(values)?FISH_APPS.filter(app=>launchableFish(app)&&values.includes(app)):[];}catch{return [];}
-}
-export function bindFish(app:FishApp,on:boolean){
- if(!launchableFish(app))return;
- const next=new Set(loadFishBindings());if(on)next.add(app);else next.delete(app);
- try{localStorage.setItem(fishBindingKey,JSON.stringify([...next]));}catch{/* optional persistence */}
-}

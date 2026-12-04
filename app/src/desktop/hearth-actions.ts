@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react';
 import type {HearthAction} from './HearthActionHook';
 
 type InboxCore={invoke<T=void>(name:string,args?:Record<string,unknown>):Promise<T>};
-type PiHistory = {id:string; state:'answered'|'cancelled'|'timed_out'|'disconnected'; updated_at:number};
+type PiHistory = {id:string; state:'answered'|'cancelled'|'timed_out'|'disconnected'|'task_started'|'task_completed'|'task_failed'|'task_cancelled'|'task_unconfirmed'; updated_at:number};
 function actionCore(){return (window as Window&{__TAURI__?:{core?:InboxCore}}).__TAURI__?.core;}
 const parkedKey='hearth.v1.actionParked';
 const seenKey='hearth.v1.actionSeen';

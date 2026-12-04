@@ -23,13 +23,15 @@ await context.addInitScript(()=>{
  window.calls=[];
  window.panelSlot=null;
  window.actionFixture=[];
+ window.piArchiveFixture=[];
  window.connectError=null;
  window.chatCancelled=false;
  window.appResult='reused';
  window.__TAURI__={core:{Channel:FakeChannel,invoke:async(cmd,args)=>{
   window.calls.push([cmd,args]);
   if(cmd==='read_hearth_actions')return window.actionFixture;
-  if(cmd==='read_hearth_action_history'||cmd==='read_pytorch_reports')return [];
+  if(cmd==='read_hearth_action_history')return window.piArchiveFixture;
+  if(cmd==='read_pytorch_reports')return [];
   if(cmd==='current_scene')return 'main';
   if(cmd==='set_entry_regions')return args.entries;
   if(cmd==='take_panel_entry'){const value=window.panelSlot;window.panelSlot=null;
@@ -61,6 +63,25 @@ const open=async(path,slot)=>{
 };
 try{
  const entries=await open('/?v7=entries-v7',null);
+ await entries.locator('[data-entry=menu]').waitFor();
+ assert.equal(await entries.locator('[data-entry=window],[data-entry=window-back]').count(),0,'disabled exterior has no desktop hit region');
+ const fishPanel=await open('/?v7=popup-v7&paired=1','fish-dsh');
+ const fishClose=fishPanel.getByRole('button',{name:'Close',exact:true});
+ await fishClose.waitFor();
+ await fishPanel.locator('[data-fish-source=dsh]').waitFor();
+ assert.equal(await fishPanel.getByRole('button',{name:'Hide idle fish'}).count(),0);
+ const hit=await fishClose.boundingBox();
+ assert.ok(hit&&hit.width>=34&&hit.height>=34&&hit.x>240&&hit.y>=4&&hit.x+hit.width<=374,'close is large, labeled and inside the native panel bounds');
+ await fishClose.click();
+ await fishPanel.locator('[data-v7-popup]').waitFor({state:'detached'});
+ assert.equal(await fishPanel.evaluate(()=>window.calls.filter(r=>r[0]==='hide_panel').length),1);
+ await fishPanel.evaluate(()=>{window.panelSlot='fish-dsh';window.dispatchEvent(new Event('hearth:panel-entry'));});
+ await fishClose.waitFor();
+ await fishClose.focus();
+ await fishPanel.keyboard.press('Escape');
+ await fishPanel.locator('[data-v7-popup]').waitFor({state:'detached'});
+ assert.equal(await fishPanel.evaluate(()=>window.calls.filter(r=>r[0]==='hide_panel').length),2);
+ await fishPanel.close();
  let menu=await open('/?v7=popup-v7&paired=1','menu');
  await menu.locator('[data-connect-apps]').waitFor();
  assert.equal(await menu.locator('html').getAttribute('lang'),'en');
@@ -122,6 +143,7 @@ try{
 
  const grok=menu;
  await grok.locator('[data-grok-ask]').waitFor();
+ assert.equal(await grok.locator('[data-grok-view-sky]').count(),0,'disabled exterior is not offered by Grok');
  assert.equal(await grok.locator('[data-grok-model-select]').inputValue(),'qwen2.5:0.5b');
  assert.equal(await grok.locator('[data-grok-megaphone-state]').count(),0,'no megaphone before real text');
  await grok.locator('[data-grok-prompt]').fill('Hello');
@@ -156,6 +178,10 @@ try{
  await grokError.locator('[data-connect-apps]').waitFor();
 
  const sessions=await open('/?v7=popup-v7&paired=1','sessions');
+ await sessions.evaluate(()=>{window.piArchiveFixture=[{id:'pi-task-qa',state:'task_completed',updated_at:Date.now()}];});
+ const completedTask=sessions.locator('[data-pi-history=task_completed]');
+ await completedTask.waitFor();
+ assert.match(await completedTask.textContent(),/Pi.*Task completed/);
  await sessions.locator('[data-task-sample]').click();
  await sessions.locator('[data-task-id]').first().waitFor();
  const originalTitle=await sessions.locator('[data-task-id] strong').first().textContent();

@@ -16,3 +16,24 @@
 .archive-session-list p{margin:4px 0 0;line-height:1.4;}
 .archive-session-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px;}
 
+
+/* The per-tool sheet has its own layout. Keep the close control out of
+   the scrolling area and clear of the folio's decorative left binding. */
+.fish-session-panel{
+ display:flex;flex-direction:column;min-width:0;min-height:0;
+ padding:14px 14px 14px 22px;box-sizing:border-box;
+}
+.fish-session-panel-head{
+ display:flex;gap:10px;justify-content:space-between;align-items:center;
+ flex:none;min-width:0;margin-bottom:8px;padding:6px 8px 6px 12px;
+ color:#fff0d6;background:#4a3454;border:1px solid #775684;border-radius:6px;
+}
+.fish-session-panel-head h1{min-width:0;overflow-wrap:anywhere;margin:0;font-size:17px;font-weight:650;}
+.fish-session-close{
+ display:grid;place-items:center;flex:none;width:36px;height:36px;
+ color:#fff0d6;background:#38253f;border:1px solid #b69abe;border-radius:5px;
+ font:600 26px/1 "Segoe UI",sans-serif;cursor:pointer;
+}
+.fish-session-close:hover{background:#6a4d76;}
+.fish-session-close:focus-visible{outline:2px solid #ffdc9e;outline-offset:1px;}
+.fish-session-panel-body{min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;}

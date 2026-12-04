@@ -14,7 +14,7 @@ import {useCallback} from 'react';
 import { ArchiveSessions } from './ArchiveSessions';
 import { FishAttention,ATTENTION_MARK,ATTENTION_READY_MS,ATTENTION_INTRO_MS,ATTENTION_RECOVERY_MS,preloadFishAttention } from './FishAttention';
 import { FishConnections,fishRouteLabel } from './FishConnections';
-import { FISH_APPS,FISH_LABEL,bindFish,fishLayout,loadFishBindings,launchableFish,type FishApp,type FishTile } from './fish-connections';
+import { FISH_APPS,FISH_LABEL,fishLayout,type FishApp,type FishTile } from './fish-connections';
 import { useFishConnections } from './useFishConnections';
 import { CharacterCard,type HearthCharacter } from './HearthCharacters';
 import './HearthRoomObjects.css';
@@ -135,7 +135,7 @@ function WallpaperDriver(){
  const h3seq=useRef(0);
  const showH3=(kind:H3Prop)=>setH3cue({kind,id:++h3seq.current});
  const clearH3=useCallback(()=>setH3cue(null),[]);
- const [scene,setScene]=useState<DesktopScene>(()=>!core()&&new URLSearchParams(location.search).get('scene')==='exterior'?'exterior':core()||new URLSearchParams(location.search).get('desktop-loop')==='1'?'main':'archive');
+ const [scene,setScene]=useState<DesktopScene>(()=>core()||new URLSearchParams(location.search).get('desktop-loop')==='1'?'main':'archive');
  const {items:actions,parked}=useHearthActions();
  const [actionFall,setActionFall]=useState(false);
  const [actionRecover,setActionRecover]=useState(false);
@@ -212,8 +212,7 @@ function WallpaperDriver(){
  useMailbox<string[]>('hearth:wall-action','take_wall', actions => {
   for(const action of actions){
    switch(action){
-    case 'window':
-      showH3('window');cmd.setDesktopExterior(true);setScene('exterior');setHome(null);setActionFall(false);setWantChest(false);ui.resetArchiveUi();break;
+    case 'window': break;
     case 'window-back':
       clearH3();setScene('main');cmd.setDesktopExterior(false);setAway(false);break;
     case 'hall':
@@ -395,12 +394,6 @@ export function ArchiveEntriesV7(){
    {scene==='main'&&(entrySource.mode==='LIVE'&&entrySource.status==='disconnected'
       ?object('fox',873,478,166,146,zh?'查看连接状态':'Check the connection','character')
       :object('fox',994,636,235,158,zh?'查看连接状态':'Check the connection','character'))}
-   {scene==='main'&&object('window',154,50,345,371,zh?'看窗外':'Look out the window','window')}
-   {scene==='exterior'&&<span data-pin="window-back" className="room-waymark-anchor" style={{left:151,top:844,width:168,height:48}}>
-    <button type="button" className="room-waymark hearth-exterior-back" data-entry="window-back" onClick={()=>open('window-back')}>
-      <i aria-hidden="true">‹</i><span>{zh?'回主厅':'Back to hearth'}</span>
-    </button>
-   </span>}
    {scene==='main'&&object('menu',1253,146,128,288,zh?'打开设置':'Open settings','shelf')}
    {scene==='main'&&object('archive',1280,438,91,76,zh?'打开宝箱，进入档案室':'Open chest and enter archive','chest')}
    {scene==='main'&&object('daybook',158,433,303,105,hasDelivery?(zh?'炉边日簿，有新卷轴':'Hearth journal, new scroll'):(zh?'炉边日簿':'Hearth journal'),'desk',hasDelivery)}
@@ -492,7 +485,13 @@ function Popup(){
   }
  },[ui.drawerEventId,entry]);
  useEffect(()=>{
-  const e=(ev:KeyboardEvent)=>{if(ev.key==='Escape'&&!ev.defaultPrevented&&!ui.drawerEventId)close();};
+  if(!panelOpen)return;
+  const e=(ev:KeyboardEvent)=>{
+   if(ev.key==='Escape'&&!ev.defaultPrevented&&!ui.drawerEventId){
+    ev.preventDefault();
+    close();
+   }
+  };
   window.addEventListener('keydown',e);return()=>window.removeEventListener('keydown',e);
  });
  const now=useNow(15_000), day=localDay(now);
@@ -510,19 +509,13 @@ function Popup(){
  },[entry,panelOpen,packet,snap.archive]);
  const heading=t(entry==='chest'?'archive.tab.chest':entry==='rejected'?'verdict.rejected':'archive.tab.scrolls');
  const selectedFish=entryFish(entry);
- const [bindings,setBindings]=useState(loadFishBindings);
- const connectApp=core()?async(app:FishApp)=>{
-  const result=await core()!.invoke<AppConnection>('connect_hearth_app',{app});
-  if((result==='started'||result==='reused')&&app!=='pi'&&launchableFish(app)){
-   bindFish(app,true);setBindings(loadFishBindings());
-  }
-  return result;
- }:undefined;
+ const connectApp=core()?(app:FishApp)=>core()!.invoke<AppConnection>('connect_hearth_app',{app}):undefined;
  const archiveVisible=!['menu','focus','daybook'].includes(entry)&&!characterEntry(entry);
  const sourceLabel=desktopSource.mode==='LIVE'?({
   connected:zh?'LIVE · 已连接':'LIVE · Connected', connecting:zh?'LIVE · 连接中':'LIVE · Connecting',
   disconnected:zh?'LIVE · 断线重试':'LIVE · Reconnecting', off:'LIVE',
  })[desktopSource.status]:desktopSource.mode==='REPLAY'?'REPLAY':zh?'未连接':'Not connected';
+ if(!panelOpen)return null;
  return <main data-v7-popup data-v7-current-entry={entry} data-archive-edition={archiveVisible?entry:undefined} className="desktop-folio desktop-folio-paper flex h-full flex-col overflow-hidden">
   {entry==='menu'&&<div className="min-h-0 flex-1 overflow-y-auto">
    <ArchiveSettings key={panelRevision} connectApp={connectApp} openLocal={()=>action('grok')} close={close} replay={replay} quit={()=>void tell('exit_desktop')} pet={petCommand}
@@ -543,15 +536,18 @@ function Popup(){
   {characterEntry(entry)&&panelOpen&&!ui.drawerEventId&&<CharacterCard key={entry+':'+panelRevision} character={entry} close={close}
    records={snap.archive} connection={shared?desktopSource:{mode:snap.connection.mode,status:snap.connection.live.status}}
    reconnect={()=>{if(shared)tellSource('connect');else cmd.reconnectLive();}}
-   viewSky={()=>{if(core()){void tell('panel_to_wall',{action:'stargaze'});setPanelOpen(false);}else location.assign('?v7=wall-v7&desktop-loop=1&scene=exterior');}}
    openRecord={id=>ui.openDrawer(id,'scroll')} openConnect={()=>action('menu')}/>}
-  {selectedFish&&panelOpen&&<div className="archive-sessions min-h-0 flex-1 overflow-y-auto" data-fish-source={selectedFish}>
-   <header><h1>{FISH_LABEL[selectedFish]}</h1><button type="button" onClick={close}>{zh?'关闭':'Close'}</button></header>
-   {bindings.includes(selectedFish)&&<button type="button" onClick={()=>{bindFish(selectedFish,false);setBindings(loadFishBindings());}}>
-    {zh?'不再显示空闲角色':'Hide idle fish'}
-   </button>}
-   <ArchiveSessions page="sessions" source={selectedFish} records={snap.archive} hook={taskHook} onOpen={launchHearthAction}/>
-  </div>}
+  {selectedFish&&panelOpen&&<section className="fish-session-panel min-h-0 flex-1" data-fish-source={selectedFish} aria-label={zh?'应用会话':'App session'}>
+   <header className="fish-session-panel-head">
+    <h1>{FISH_LABEL[selectedFish]}</h1>
+    <button type="button" className="fish-session-close" data-fish-panel-close onClick={close} aria-label={zh?'关闭':'Close'}>
+     <span aria-hidden="true">×</span>
+    </button>
+   </header>
+   <div className="fish-session-panel-body">
+    <ArchiveSessions page="sessions" source={selectedFish} records={snap.archive} hook={taskHook} onOpen={launchHearthAction}/>
+   </div>
+  </section>}
   {archiveVisible&&!selectedFish&&<div className="min-h-0 flex-1 overflow-hidden" hidden={Boolean(ui.drawerEventId)}>
     <ArchiveFolio key={entry+':'+panelRevision} entry={entry==='chest'||entry==='rejected'?entry:'scrolls'} heading={heading} close={close} replay={replay}
       initialPage={entry==='action-alert'||entry==='actions'||entry==='sessions'?'sessions':'scrolls'}

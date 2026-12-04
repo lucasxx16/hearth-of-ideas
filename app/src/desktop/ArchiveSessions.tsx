@@ -69,7 +69,10 @@ export function ArchiveSessions({page,source,records,hook,onOpen}:Props){
   {!history.length&&!piHistory.length?<p className="archive-session-note">{zh?'还没有收到会话事件。':'No session events received yet.'}</p>:<ol className="archive-session-list">
    {piHistory.map(i=><li key={i.id} data-pi-history={i.state}><header><strong>Pi</strong>
     <small>{localTime(new Date(i.updated_at).toISOString(),lang)}</small></header>
-    <p>{({answered:zh?'已回答':'Answered',cancelled:zh?'已取消':'Cancelled',timed_out:zh?'等候超时，未收到回答':'Timed out without an answer',disconnected:zh?'失去连接，未确认完成':'Connection lost; completion unconfirmed'})[i.state]}</p>
+    <p>{({answered:zh?'已回答':'Answered',cancelled:zh?'已取消':'Cancelled',timed_out:zh?'等候超时，未收到回答':'Timed out without an answer',disconnected:zh?'失去连接，未确认完成':'Connection lost; completion unconfirmed',
+    task_started:zh?'任务进行中':'Task running',task_completed:zh?'任务已完成':'Task completed',
+    task_failed:zh?'任务失败':'Task failed',task_cancelled:zh?'任务已取消':'Task cancelled',
+    task_unconfirmed:zh?'任务结果未确认':'Task outcome unconfirmed'})[i.state]}</p>
    </li>)}
    {history.map(r=><li key={r.event.event_id}><header>
     <strong>{r.origin==='pytorch'?'PyTorch':r.origin==='deeplurk'||r.dataSource==='live'?'Deeplurk':r.dataSource.toUpperCase()}</strong>

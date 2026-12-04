@@ -66,8 +66,15 @@ fn read_receipt(path:&Path,now:u64,recent:bool)->Option<Action>{
     if recent {
         if a.app.as_deref()!=Some("pi")||!id.starts_with("pi-")||
            !a.updated_at.is_some_and(|t|t<=now+5_000&&now.saturating_sub(t)<=7*86_400_000){return None}
-        if a.state=="pending"&&expired{a.state="disconnected".into();}
-        if !matches!(a.state.as_str(),"answered"|"cancelled"|"timed_out"|"disconnected"){return None}
+        if id.starts_with("pi-task-"){
+            if !matches!(a.state.as_str(),"task_started"|"task_completed"|"task_failed"|"task_cancelled"|"task_unconfirmed"){return None}
+            if a.state=="task_started"&&now.saturating_sub(a.updated_at.unwrap_or(0))>15_000{
+                a.state="task_unconfirmed".into();
+            }
+        }else{
+            if a.state=="pending"&&expired{a.state="disconnected".into();}
+            if !matches!(a.state.as_str(),"answered"|"cancelled"|"timed_out"|"disconnected"){return None}
+        }
         a.title="Pi".into();a.detail=None;a.url.clear();a.window_key=None;
     }else if a.state!="pending"||expired{return None}
     if a.url.is_empty(){
@@ -168,23 +175,40 @@ pub fn read_hearth_pi_motion(window:tauri::WebviewWindow)->Result<Vec<PiMotion>,
     Ok(inbox().and_then(|dir|dir.parent().map(|p|p.join("pi-motion"))).map_or_else(Vec::new,|p|read_pi_motion(&p,epoch_ms())))
 }
 
+#[cfg(windows)]
+fn live_pi_targets(dir:&Path)->Vec<isize>{
+    let Some(root)=dir.parent()else{return vec![]};
+    let registry=root.join("pi-windows");
+    if !is_inbox(&registry){return vec![]}
+    let Ok(files)=fs::read_dir(registry)else{return vec![]};
+    let mut targets=Vec::new();
+    for file in files.flatten().take(128){
+        let path=file.path();
+        if path.extension().and_then(|v|v.to_str())!=Some("json"){continue}
+        let Some(key)=path.file_stem().and_then(|v|v.to_str()).filter(|k|pi_key(k))else{continue};
+        if !fs::symlink_metadata(&path).is_ok_and(|m|m.is_file()&&no_reparse(&m)&&m.len()<=8192){continue}
+        if let Some(target)=registered_pi_target(dir,key){
+            if !targets.contains(&target){targets.push(target)}
+        }
+    }
+    targets
+}
+
+pub fn live_pi_window_count()->usize{
+    #[cfg(windows)]
+    {inbox().map_or(0,|dir|live_pi_targets(&dir).len())}
+    #[cfg(not(windows))]
+    {0}
+}
+
 pub fn focus_idle_pi()->Result<(),String>{
     #[cfg(windows)]{
-        let dir=inbox().ok_or("Pi registry unavailable")?;
-        let registry=dir.parent().ok_or("Pi registry unavailable")?.join("pi-windows");
-        if !is_inbox(&registry){return Err("Pi registry unavailable".into());}
-        let files=fs::read_dir(registry).map_err(|_|"Pi registry unavailable")?;
-        let mut keys=Vec::new();
-        for file in files.take(129){
-            let file=file.map_err(|_|"Pi registry unavailable")?;
-            let path=file.path();
-            if path.extension().and_then(|s|s.to_str())!=Some("json"){continue}
-            let Some(key)=path.file_stem().and_then(|s|s.to_str()).filter(|s|pi_key(s)) else{continue};
-            keys.push(key.to_owned());
-            if keys.len()>1{return Err("Multiple Pi sessions; select from the session room".into());}
-        }
-        if let [key]=keys.as_slice(){
-            if focus_registered_pi(&dir,key){return Ok(());}
+        if let Some(dir)=inbox(){
+            match live_pi_targets(&dir).as_slice(){
+                [target] if focus_pi_target(*target)=>return Ok(()),
+                [_,_,..]=>return Err("Multiple Pi sessions; select from the session room".into()),
+                _=>{}
+            }
         }
     }
     Err("Original Pi window unavailable".into())
@@ -192,16 +216,21 @@ pub fn focus_idle_pi()->Result<(),String>{
 
 #[cfg(windows)]
 fn focus_registered_pi(inbox:&Path,key:&str)->bool{
+    registered_pi_target(inbox,key).is_some_and(focus_pi_target)
+}
+
+#[cfg(windows)]
+fn registered_pi_target(inbox:&Path,key:&str)->Option<isize>{
     use windows_sys::Win32::{Foundation::{BOOL,HWND,LPARAM,CloseHandle},System::Threading::{OpenProcess,QueryFullProcessImageNameW,PROCESS_QUERY_LIMITED_INFORMATION},
-        UI::WindowsAndMessaging::{EnumWindows,GetClassNameW,GetForegroundWindow,GetWindowTextW,GetWindowThreadProcessId,IsIconic,IsWindowVisible,SetForegroundWindow,ShowWindowAsync,SW_RESTORE}};
-    let Some(root)=inbox.parent() else{return false};
-    if !pi_key(key){return false}
+        UI::WindowsAndMessaging::{EnumWindows,GetClassNameW,GetWindowTextW,GetWindowThreadProcessId,IsWindowVisible}};
+    let Some(root)=inbox.parent() else{return None};
+    if !pi_key(key){return None}
     let registry=root.join("pi-windows");
-    if !is_inbox(&registry){return false}
+    if !is_inbox(&registry){return None}
     let ticket=registry.join(format!("{key}.json"));
-    if !fs::symlink_metadata(&ticket).is_ok_and(|m|m.is_file()&&no_reparse(&m)&&m.len()<8192){return false}
-    let Ok(raw)=fs::read_to_string(ticket) else{return false};
-    if serde_json::from_str::<serde_json::Value>(&raw).ok().and_then(|v|v.get("key").and_then(|x|x.as_str()).map(str::to_owned)).as_deref()!=Some(key){return false}
+    if !fs::symlink_metadata(&ticket).is_ok_and(|m|m.is_file()&&no_reparse(&m)&&m.len()<8192){return None}
+    let Ok(raw)=fs::read_to_string(ticket) else{return None};
+    if serde_json::from_str::<serde_json::Value>(&raw).ok().and_then(|v|v.get("key").and_then(|x|x.as_str()).map(str::to_owned)).as_deref()!=Some(key){return None}
     struct Match {title:String, found:Vec<HWND>}
     unsafe extern "system" fn visit(w:HWND,arg:LPARAM)->BOOL{
         let ctx=&mut *(arg as *mut Match);
@@ -227,20 +256,30 @@ fn focus_registered_pi(inbox:&Path,key:&str)->bool{
     let mut ctx=Match{title:format!("Hearth Pi {key}"),found:vec![]};
     unsafe {
         EnumWindows(Some(visit),&mut ctx as *mut Match as LPARAM);
-        let [target]=ctx.found.as_slice() else{return false};
-        if IsIconic(*target)!=0{
-            ShowWindowAsync(*target,SW_RESTORE);
+        let [target]=ctx.found.as_slice() else{return None};
+        Some(*target as isize)
+    }
+}
+
+#[cfg(windows)]
+fn focus_pi_target(target:isize)->bool{
+    use windows_sys::Win32::{Foundation::HWND,UI::WindowsAndMessaging::{GetForegroundWindow,IsIconic,IsWindow,SetForegroundWindow,ShowWindowAsync,SW_RESTORE}};
+    let target=target as HWND;
+    unsafe {
+        if IsWindow(target)==0{return false}
+        if IsIconic(target)!=0{
+            ShowWindowAsync(target,SW_RESTORE);
             for _ in 0..24{
-                if IsIconic(*target)==0{break;}
+                if IsIconic(target)==0{break;}
                 std::thread::sleep(std::time::Duration::from_millis(25));
             }
         }
-        let mut focused=SetForegroundWindow(*target)!=0;
+        let mut focused=SetForegroundWindow(target)!=0;
         if !focused{
             std::thread::sleep(std::time::Duration::from_millis(60));
-            focused=SetForegroundWindow(*target)!=0;
+            focused=SetForegroundWindow(target)!=0;
         }
-        focused||GetForegroundWindow()==*target
+        focused||GetForegroundWindow()==target
     }
 }
 
@@ -373,7 +412,11 @@ pub async fn connect_hearth_app(window:tauri::WebviewWindow,app:String)->Result<
             return Ok(result);
         }
         if let Some(dir)=inbox(){
-            let items=read_inbox(&dir);
+            let mut items=read_inbox(&dir);
+            if app=="pi" {
+                items.retain(|a| a.app.as_deref()!=Some("pi")||!a.returnable||
+                    a.window_key.as_deref().is_some_and(|key|registered_pi_target(&dir,key).is_some()));
+            }
             match unique_app_action(&app,&items){
                 Ok(Some(a))=>return Ok(if open_verified_action(&dir,a).is_ok(){"reused"}else{"needs_manual"}),
                 Err(())=>return Ok("choose_session"),

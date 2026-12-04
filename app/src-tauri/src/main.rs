@@ -122,6 +122,8 @@ fn change_scene(app:&AppHandle,state:&Shared,to_archive:bool)->Result<(),String>
     broadcast_scene(app)
 }
 fn change_exterior(app:&AppHandle,state:&Shared,open:bool)->Result<(),String>{
+    // Keep historical render assets, but reject all exterior entry routes in this build.
+    if open{return Err("exterior is disabled".into());}
     {
         let mut d=state.lock().map_err(|_|"desktop lock")?;
         if (open&&scene_of(&d)!="main")||(!open&&scene_of(&d)!="exterior"){return Ok(());}
@@ -768,6 +770,10 @@ mod native {
 
 
 fn main(){
+    if std::env::args().nth(1).as_deref()==Some("--inspect-pi-windows"){
+        println!("{}",hearth_actions::live_pi_window_count());
+        std::process::exit(0);
+    }
     if std::env::args().nth(1).as_deref()==Some("--inspect-hearth-dsh"){
         match hearth_actions::connect_dsh_port(true){Ok(status)=>{println!("{status}");std::process::exit(0)},Err(_)=>std::process::exit(1)}
     }
