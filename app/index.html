@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <!-- 暂无图标素材：声明空图标，避免浏览器请求 /favicon.ico 产生 404 -->
+    <link rel="icon" href="data:," />
+    <title>The Hearth of Ideas · 思想壁炉</title>
+  </head>
+  <body>
+    <div id="root"><p id="hearth-loading" role="status" style="margin:2rem;color:#eee2cc;font:16px system-ui">Loading Hearth…</p></div>
+    <script>
+      (() => {
+        const report = (detail) => {
+          const status = document.getElementById('hearth-loading');
+          if (status) status.textContent = 'Hearth could not start. ' + detail;
+        };
+        window.addEventListener('error', (event) => {
+          if (event.target?.tagName === 'SCRIPT' && event.target.type === 'module') {
+            report('The startup file failed to load. Close the launcher and reopen it.');
+          } else if (event.message) {
+            report(event.message);
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', (event) => {
+          report(event.reason?.message || String(event.reason));
+        });
+        setTimeout(() => {
+          const status = document.getElementById('hearth-loading');
+          if (status && status.textContent.startsWith('Loading')) {
+            status.textContent = 'Startup timed out. Close the launcher and reopen it.';
+          }
+        }, 15000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

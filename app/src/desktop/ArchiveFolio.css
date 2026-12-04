@@ -1,0 +1,86 @@
+/* A stitched folio, not a chrome-like panel. Layout is scoped to archive entries. */
+.desktop-folio.desktop-folio-paper[data-archive-edition] {
+ --leaf-ink:#32213a;--leaf-muted:#68556c;--leaf-rule:#987c9a57;
+ color:var(--leaf-ink); border:2px solid #4a324c; border-radius:7px 15px 15px 7px;
+ background:
+  linear-gradient(90deg,#4c314d 0 6px,#876781 6px 8px,#c3a991 8px 10px,transparent 10px),
+  radial-gradient(ellipse at 97% 2%,#e0cad2,transparent 58%),
+  linear-gradient(100deg,#d9c4b5 1%,#f4e9d7 13%,#f6eadd 77%,#e8d5ca 100%);
+ box-shadow:inset -2px 0 #d4b5aa,inset -5px 0 #ad8b8e66;
+}
+.desktop-folio[data-archive-edition="rejected"] {--ink-accent:#834937;}
+.desktop-folio[data-archive-edition="chest"] {--ink-accent:#4f6651;}
+.desktop-folio[data-archive-edition="scrolls"] {--ink-accent:#694c78;}
+.desktop-folio[data-archive-edition] .archive-leaf {padding:13px 16px 9px 23px;}
+.desktop-folio[data-archive-edition] .archive-leaf-head {position:relative;isolation:isolate;display:grid;grid-template-columns:38px minmax(0,1fr) 34px;align-items:center;gap:9px;min-height:59px;margin:0;padding:0 0 9px;border-bottom:1px solid var(--leaf-rule);}
+.desktop-folio[data-archive-edition] .archive-leaf-kicker {color:#624e69;letter-spacing:.11em;}
+.desktop-folio[data-archive-edition] .archive-leaf-head h1 {color:#302034;font-size:24px;line-height:1.06;}
+.archive-edition-seal {display:grid;place-items:center;width:36px;height:36px;border:1px solid #9b6866;border-radius:50%;color:#ffe6af;background:radial-gradient(circle at 39% 31%,#88616f,var(--ink-accent) 72%);box-shadow:inset 0 0 0 2px #e9bd9b52,0 2px #592e4b30;}
+.archive-edition-seal svg {width:22px;height:22px;}
+.archive-edition-stars {position:absolute;right:39px;top:-9px;width:117px;height:64px;color:#967696;opacity:.34;z-index:-1;pointer-events:none;}
+.desktop-folio[data-archive-edition] .archive-leaf-close {border:1px solid #9a789f6b;background:#fff4e170;color:#593651;align-self:start;}
+.desktop-folio[data-archive-edition] .archive-leaf-close:hover {background:#ead2d9;}
+.desktop-folio[data-archive-edition] .archive-leaf-tools {margin-top:10px;border-bottom:0;gap:6px;}
+.desktop-folio[data-archive-edition] .archive-leaf-search {padding:0 8px;border:1px solid #a485a378;border-radius:6px;background:#fff8ecaa;color:#665069;}
+.desktop-folio[data-archive-edition] .archive-leaf-search input::placeholder {color:#665069;}
+.desktop-folio[data-archive-edition] .archive-leaf-tab {padding:1px 9px;border:1px solid #a485a378;border-radius:6px;background:#ead9df;color:#4d3656;}
+.desktop-folio[data-archive-edition] .archive-leaf-tab:hover,.desktop-folio[data-archive-edition] .archive-leaf-tab[aria-expanded=true] {background:#e0c8d6;}
+.desktop-folio[data-archive-edition] .archive-leaf-index {margin-top:1px;padding-bottom:7px;min-height:29px;}
+.desktop-folio[data-archive-edition] .archive-leaf-index span:last-child {white-space:nowrap;}
+.desktop-folio[data-archive-edition] .archive-leaf-list {display:grid;gap:5px;}
+.desktop-folio[data-archive-edition] .archive-leaf-list li:last-child {border:0;}
+.desktop-folio[data-archive-edition] .archive-leaf-scroll {border:1px solid #ab8dac68;border-left:3px solid var(--ink-accent);border-radius:3px 7px 7px 3px;background:#fffbef8c;padding:8px 9px 8px 10px;transition:background .15s,border-color .15s;}
+.desktop-folio[data-archive-edition] .archive-leaf-scroll:hover {background:#fff7ec;border-color:#9d7699;}
+.desktop-folio[data-archive-edition] .archive-leaf-scroll-title {font-size:16px;line-height:1.22;}
+.desktop-folio[data-archive-edition] .archive-leaf-scroll-meta {gap:4px 6px;margin-top:4px;}
+.desktop-folio[data-archive-edition] [data-folio-verdict],.desktop-folio[data-archive-edition] [data-folio-entry-source] {padding:1px 4px;border-radius:2px;background:#6f59781a;line-height:1.25;}
+.desktop-folio[data-archive-edition] [data-folio-entry-source] {color:#5b3b6c;font-size:9px;letter-spacing:.045em;font-weight:750;}
+.desktop-folio[data-archive-edition] [data-folio-entry-source="live"] {color:#245342;background:#2857451d;}
+.desktop-folio[data-archive-edition] [data-folio-entry-source="test"] {color:#78512e;background:#a9712525;}
+.desktop-folio[data-archive-edition] .archive-leaf-empty {margin:11px 0 2px;padding:13px;border:1px dashed #a485a3;border-radius:6px;background:#fdf3e46e;text-align:center;}
+.desktop-folio[data-archive-edition] .archive-leaf-empty p {margin:3px 0 0;}
+.desktop-folio[data-archive-edition] .archive-leaf-foot {padding-top:8px;text-align:right;}
+.desktop-folio[data-archive-edition] .archive-leaf-filters {background:#8f638521;color:var(--leaf-ink);}
+.desktop-folio[data-archive-edition] .archive-leaf-filters button[aria-pressed=true] {background:#9a638841;}
+.desktop-folio[data-archive-edition] [data-provenance-drawer] {width:100%;border:0;background:none;box-shadow:none;opacity:1!important;}
+.desktop-folio[data-archive-edition] [data-provenance-drawer] > div {padding-inline:22px 15px;}
+.desktop-folio[data-archive-edition] [data-provenance-drawer] > div:first-child {background:linear-gradient(90deg,#ead5d3,#f3e3dd);}
+.desktop-folio[data-archive-edition] [data-provenance-drawer] > div:first-child button {background:#fff5e7a0;border:1px solid #a3829a;text-decoration:none;}
+.desktop-folio[data-archive-edition] .archive-leaf-story h3 {color:#3c2944;}
+.desktop-folio[data-archive-edition] .archive-leaf-story-source {padding:7px 9px;border-left:2px solid var(--ink-accent);background:#e0c7d660;}
+.archive-room-tab {
+ pointer-events:auto; cursor:pointer; display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:36px;padding:3px 9px 4px;color:#f9e4b3;font:650 15px/1.2 Georgia,"Songti SC","SimSun",serif;
+ border:1px solid #b98b62;border-radius:4px 9px 9px 4px;background:linear-gradient(#765471,#44314a);
+ box-shadow:inset 2px 0 #d3a1759c,inset 0 -2px #261e35,0 3px 6px #160e1e87;
+}
+.archive-room-tab svg{width:16px;height:16px;flex:none;}
+.archive-room-tab:hover,.archive-room-tab:focus-visible{background:linear-gradient(#94718e,#5a3c58);outline:1px solid #f2d694;outline-offset:2px;}
+.archive-room-tab[data-entry=chest]{background:linear-gradient(#64755f,#374a40);}
+.archive-room-tab[data-entry=rejected]{background:linear-gradient(#855353,#4e2c3a);}
+.archive-room-tab[data-entry=chest]:hover{background:linear-gradient(#7b8c73,#455b4f);}
+.archive-room-tab[data-entry=rejected]:hover{background:linear-gradient(#9a6464,#5f3746);}
+@media (prefers-reduced-motion: reduce) {.desktop-folio[data-archive-edition] .archive-leaf-scroll{transition:none;}}
+
+.desktop-folio[data-archive-edition] .archive-leaf-foot button {padding:4px 8px;background:#ead9df;border:1px solid #a485a378;border-radius:5px;color:#5a3961;text-decoration:none;}
+.desktop-folio[data-archive-edition] .archive-leaf-foot button:hover {background:#e0c8d6;}
+.desktop-folio[data-archive-edition] .archive-leaf-list li:last-child {border-bottom:0;}
+
+/* Keep the book's controls in reach while the contents scroll at small window sizes. */
+.desktop-folio[data-archive-edition] .archive-leaf {height:100%;min-height:0;}
+.desktop-folio[data-archive-edition] .archive-leaf > :not(.archive-leaf-body) {flex-shrink:0;}
+.desktop-folio[data-archive-edition] .archive-leaf-body {
+ flex:1 1 auto; min-height:0; min-width:0; overflow:auto;
+ overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#9b7797 transparent;
+ padding:3px; margin-inline:-3px;
+}
+.desktop-folio[data-archive-edition] .archive-leaf-foot {border-top:1px solid var(--leaf-rule);}
+.desktop-folio[data-archive-edition] .archive-leaf-search:focus-within {outline:2px solid #815034;outline-offset:1px;}
+.desktop-folio[data-archive-edition] .archive-leaf-search input:focus-visible {outline:none;}
+@media (max-height:300px) {
+ .desktop-folio[data-archive-edition] .archive-leaf {padding-block:7px 5px;}
+ .desktop-folio[data-archive-edition] .archive-leaf-head {min-height:46px;padding-bottom:5px;}
+ .desktop-folio[data-archive-edition] .archive-leaf-head h1 {font-size:20px;}
+ .desktop-folio[data-archive-edition] .archive-leaf-tools {margin-top:5px;}
+ .desktop-folio[data-archive-edition] .archive-leaf-foot {padding-top:4px;}
+}

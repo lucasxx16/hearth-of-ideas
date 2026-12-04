@@ -1,0 +1,23 @@
+.archive-settings { padding-bottom: 14px; }
+.archive-settings-section { border-top: 1px solid var(--leaf-rule); margin-top: 13px; padding-top: 10px; }
+.archive-settings-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.archive-settings-row h2 { font: 600 17px/1.2 Georgia, "Songti SC", "SimSun", serif; margin: 0; }
+.archive-settings-status, .archive-settings-note, .archive-settings-history { color: var(--leaf-muted); font-size: 11px; }
+.archive-settings-status { text-align: right; }
+.archive-settings-actions { display: flex; flex-wrap: wrap; gap: 0 13px; margin: 3px 0 1px; }
+.archive-settings-actions button, .archive-settings-foot button {
+  color: #603b23; padding: 4px 0; min-height: 30px; font-size: 12px;
+  text-decoration: underline; text-decoration-color: #886b53; text-underline-offset: 3px;
+}
+.archive-settings-actions button:hover, .archive-settings-foot button:hover { color: #793d28; text-decoration-thickness: 2px; }
+.archive-settings-history summary { width: fit-content; cursor: pointer; min-height: 24px; padding: 3px 0; }
+.archive-settings-history summary:focus-visible { outline: 2px solid #815034; outline-offset: 2px; }
+.archive-settings-history ol { list-style: none; max-height: 75px; overflow-y: auto; overflow-wrap: anywhere; margin: 3px 0 2px; padding: 0 0 0 8px; border-left: 1px solid var(--leaf-rule); }
+.archive-settings-history li + li { margin-top: 4px; }
+.archive-settings-note { margin: 2px 0 0; }
+.archive-settings-foot { margin-top: auto; padding-top: 9px; }
+.archive-settings-foot button { color: #823f31; }
+
+.archive-settings-weather { display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0; }
+.archive-settings-weather button { border:1px solid #ad8768;border-radius:5px;padding:3px 6px;min-height:29px;background:#fbedd9;color:#583b2b;font-size:11px; }
+.archive-settings-weather button:hover,.archive-settings-weather button[aria-pressed=true] { background:#e6c698;border-color:#885d40; }

@@ -1,0 +1,86 @@
+.hearth-action-hook.archive-leaf {height:100%;min-height:0;padding:14px 16px 8px 22px;color:#3c2b20;}
+.hearth-hook-head {flex:none;padding-bottom:9px;border-bottom:1px solid #b6926273;}
+.hearth-hook-head .archive-leaf-kicker {display:flex;align-items:center;gap:5px;color:#76502e;font-weight:700;}
+.hearth-hook-head svg {width:17px;height:17px;}
+.hearth-hook-head h1 {margin:2px 0 0;}
+.hearth-hook-scroll {min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:10px 3px 14px;scrollbar-width:thin;scrollbar-color:#b39268 transparent;}
+.hearth-hook-group+ .hearth-hook-group {margin-top:14px;}
+.hearth-hook-group h2 {display:flex;align-items:center;gap:6px;margin:0;color:#603d2e;font:600 15px/1.3 Georgia,"Songti SC","SimSun",serif;}
+.hearth-hook-group h2 svg {width:16px;height:16px;}
+.hearth-hook-group h2 span {display:grid;place-items:center;width:16px;height:16px;background:#93513c;color:#fff0d0;border-radius:50%;font:700 12px/1 "Segoe UI",sans-serif;}
+.hearth-hook-group h2 small {margin-left:auto;color:#725638;font:600 11px/1.3 "Segoe UI",sans-serif;}
+.hearth-hook-group ul {list-style:none;padding:0;display:grid;gap:5px;margin:5px 0 0;}
+.hearth-hook-row {padding:7px 8px;border:1px solid #c49b64;border-left:3px solid #92573a;border-radius:4px;background:#fff5dd;}
+.hearth-hook-row[data-action-parked=yes] {border-left-color:#9a8359;background:#f8eed6;}
+.hearth-hook-row h3 {margin:0;color:#553426;font-size:13px;font-weight:650;overflow-wrap:anywhere;}
+.hearth-hook-row p {margin:3px 0;color:#70543d;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;}
+.hearth-hook-row .hearth-hook-feedback {margin-top:5px;font-size:11px;}
+.hearth-hook-feedback[data-action-open-status=failed] {color:#873921;}
+.hearth-hook-buttons {display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.hearth-hook-buttons button {min-height:25px;padding:3px 7px;border:1px solid #a98762;border-radius:4px;background:#f5e6c9;color:#603d2d;font:600 11px/1.25 "Segoe UI","Microsoft YaHei UI",sans-serif;}
+.hearth-hook-buttons [data-action-open] {background:#754632;color:#fff5d9;border-color:#684028;}
+.hearth-hook-buttons button:hover:not(:disabled) {filter:brightness(1.08);}
+.hearth-hook-buttons button:disabled {opacity:.62;cursor:default;}
+.hearth-hook-empty {padding:4px 0;color:#725638;font-size:12px;margin:0;}
+
+/* The watchbook is a leaf in the same bound folio, not a second window. */
+.hearth-action-hook.archive-leaf {
+ --book-ink:#3a291e;--book-edge:#9d7648;--book-muted:#6e5036;
+ padding:14px 16px 10px 29px;
+ background:
+  linear-gradient(90deg,#38251dde 0 6px,#6b4833 6px 9px,#a67a4e 9px 10px,#dab883 10px 12px,transparent 13px),
+  radial-gradient(ellipse at 85% 1%,#fff0cd 0,transparent 52%),
+  repeating-linear-gradient(0deg,#95683a0c 0 1px,transparent 1px 5px),
+  linear-gradient(104deg,#ddc19a,#f3e2c2 19%,#f1ddba 85%,#e8cfa8);
+ box-shadow:inset -2px 0 #a77f4a78,inset -5px 0 #c6a06870;
+}
+.hearth-hook-head {align-items:flex-start;border-color:#98744775;gap:6px;padding-bottom:8px;}
+.hearth-hook-head .archive-leaf-kicker {color:#785633;letter-spacing:.13em;}
+.hearth-hook-head h1 {font-size:25px;color:var(--book-ink);}
+.hearth-hook-head .archive-leaf-close {width:29px;height:29px;border:1px solid #98734780;border-radius:5px;background:#f6e6c6a3;}
+.hearth-hook-tabs {flex:none;display:flex;gap:6px;margin:8px 0 3px;padding-bottom:4px;border-bottom:1px solid #a382555e;}
+.hearth-hook-tabs button {display:flex;gap:5px;align-items:center;padding:5px 9px;border:1px solid #ad885c;
+ border-radius:4px 7px 5px 4px;color:#59402b;background:#ead2a9;min-height:29px;font-size:12px;font-weight:650;}
+.hearth-hook-tabs button[aria-pressed=true] {color:#ffedcb;border-color:#5f3b29;background:linear-gradient(#775138,#5e3f2c);box-shadow:inset 0 0 0 1px #ba916450;}
+.hearth-hook-tabs svg {width:14px;height:14px;stroke-width:1.6;flex:none;}
+.hearth-hook-tabs small {border-radius:8px;background:#be986855;color:inherit;padding:0 4px;font-size:10px;}
+.hearth-hook-scroll {padding:8px 3px 12px;}
+.hearth-hook-empty-seal {display:grid;justify-items:center;text-align:center;gap:5px;border:1px dashed #ab845781;
+ margin:8px 1px;padding:19px 10px 17px;background:#f9e9c6ad;border-radius:5px;}
+.hearth-hook-empty-seal svg {width:30px;height:30px;color:#9b7045;}
+.hearth-hook-empty-seal strong {font:600 18px/1.2 Georgia,"Songti SC","SimSun",serif;color:#65432a;}
+.hearth-hook-row {position:relative;border:1px solid #b48e5e;border-left:2px solid #9d5d3d;padding:9px 10px 8px;background:#fff2d3;}
+.hearth-hook-row::before {content:"";width:5px;height:5px;position:absolute;right:7px;top:6px;
+ border-radius:50%;background:#b38754;box-shadow:0 1px #79513170;}
+.hearth-hook-row h3 {padding-right:8px;}
+.hearth-watch-leaf {color:var(--book-ink);display:grid;gap:8px;}
+.hearth-watch-intro {color:var(--book-muted);font-size:12px;margin:0;}
+.hearth-watch-seals {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}
+.hearth-watch-seals button {border:1px solid #a48155;border-radius:4px;padding:4px 1px;min-height:29px;background:#ecd5af;
+ color:#593e2b;font:650 10px/1.15 "Segoe UI","Microsoft YaHei UI",sans-serif;overflow-wrap:anywhere;}
+.hearth-watch-seals button:hover:not(:disabled) {background:#fce7bf;}
+.hearth-watch-seals button[aria-pressed=true] {color:#503018;background:#f9e4bc;border-color:#906036;box-shadow:inset 0 -2px #9c6c3b55;}
+.hearth-watch-find {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;}
+.hearth-watch-find button,.hearth-watch-receipt button {border:1px solid #795339;border-radius:4px;padding:4px 9px;
+ background:linear-gradient(#8a6346,#68442f);color:#fff2d0;min-height:31px;font-size:12px;}
+.hearth-watch-leaf button:disabled {opacity:.6;cursor:default;}
+.hearth-watch-find input,.hearth-watch-link input {border:1px solid #b28b5b;border-radius:4px;
+ min-height:31px;min-width:0;padding:4px 7px;background:#fbefcf;color:#3a291e;font-size:12px;}
+.hearth-watch-link input {width:100%;margin-top:4px;}
+.hearth-watch-link summary {color:#694930;cursor:pointer;font-size:11px;}
+.hearth-watch-receipt {border:1px solid #b79461;border-radius:5px;background:#fbefcf;padding:8px 9px;font-size:12px;min-width:0;}
+.hearth-watch-receipt header {display:flex;justify-content:space-between;gap:4px;align-items:center;}
+.hearth-watch-receipt header strong {overflow-wrap:anywhere;}
+.hearth-watch-receipt header span {white-space:nowrap;border:1px solid #a58758;border-radius:3px;padding:1px 4px;font-size:10px;}
+.hearth-watch-receipt[data-monitor-status=ready] header span {color:#364934;background:#e1dfad;}
+.hearth-watch-receipt[data-monitor-status=partial] header span {color:#664618;background:#f1d29b;}
+.hearth-watch-receipt[data-monitor-status=blocked] header span {color:#813d2c;background:#efceb1;}
+.hearth-watch-receipt small {font-size:10px;color:#775735;}
+.hearth-watch-receipt p {margin:4px 0;color:#62432d;overflow-wrap:anywhere;}
+.hearth-watch-receipt button {margin-top:3px;}
+.hearth-action-hook [hidden] {display:none!important;}
+@media(max-height:300px){
+ .hearth-action-hook.archive-leaf {padding-top:8px;}
+ .hearth-hook-head h1 {font-size:21px;}
+ .hearth-hook-tabs {margin-top:4px;}
+}

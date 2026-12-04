@@ -1,0 +1,38 @@
+[data-fish-attention]{position:absolute;inset:0;z-index:65;pointer-events:none;}
+.hearth-attention-floor,.hearth-attention-brace,.hearth-attention-impact,.hearth-attention-descent,.hearth-attention-recovery-flat{position:absolute;}
+.hearth-attention-sprite{position:absolute;display:block;max-width:none;height:auto;}
+.hearth-attention-flat{width:252px;left:-126px;bottom:0;}
+.hearth-attention-shadow{position:absolute;left:-117px;top:-12px;width:238px;height:25px;background:radial-gradient(ellipse,#21120dc7 5%,transparent 72%);}
+.hearth-attention-descent{left:33px;}
+.hearth-attention-drop{width:160px;left:-80px;top:-97px;transform-origin:center;animation:hearth-fish-alert-drop 620ms cubic-bezier(.59,.02,.92,.67) both;}
+.hearth-attention-impact{transform-origin:0 0;}
+.hearth-attention-mark{position:absolute;display:grid;place-items:center;transform-origin:center bottom;}
+.hearth-attention-mark img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px #211126b2);}
+[data-attention-intro=yes] .hearth-attention-shadow{animation:hearth-fish-alert-appear 620ms ease-in both;}
+[data-attention-intro=yes] .hearth-attention-brace{animation:hearth-fish-alert-appear 620ms steps(1,end) both;}
+[data-attention-intro=yes] .hearth-attention-impact{animation:hearth-fish-alert-impact 210ms ease-out 620ms both;}
+[data-attention-intro=yes] .hearth-attention-mark{animation:hearth-fish-alert-mark 220ms cubic-bezier(.2,.75,.48,1.3) 650ms both;}
+.hearth-attention-recovery-flat{animation:hearth-fish-alert-lift 145ms ease-out forwards;}
+.hearth-attention-push,.hearth-attention-kneel,.hearth-attention-stand{bottom:0;opacity:0;transform-origin:center bottom;}
+.hearth-attention-push{width:241px;left:-117px;animation:hearth-fish-alert-pose 235ms ease-out 125ms both;}
+.hearth-attention-kneel{width:193px;left:-78px;animation:hearth-fish-alert-pose 295ms ease-out 345ms both;}
+.hearth-attention-stand{width:165px;left:-50px;animation:hearth-fish-alert-stand 460ms ease-out 625ms both;}
+.hearth-object.hearth-object-attention:focus-visible{outline:2px dashed #fff0aa;outline-offset:-9px;}
+.hearth-attention-hit{border:0;background:transparent;}
+@keyframes hearth-fish-alert-drop{
+ 0%{transform:translate(91px,-495px) rotate(177deg);opacity:0;}
+ 11%{opacity:1;}
+ 91%{opacity:1;}
+ 100%{transform:translate(0,-103px) rotate(193deg);opacity:0;}
+}
+@keyframes hearth-fish-alert-appear{from{opacity:0}to{opacity:1}}
+@keyframes hearth-fish-alert-mark{from{transform:scale(.45);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes hearth-fish-alert-impact{0%{transform:scale(1.09,.83)}54%{transform:scale(.98,1.045)}100%{transform:none}}
+@keyframes hearth-fish-alert-lift{0%{transform:none;opacity:1}80%{opacity:1}100%{transform:scale(.98,1.055);opacity:0}}
+@keyframes hearth-fish-alert-pose{0%{opacity:0;transform:scaleY(.965)}8%{opacity:1}92%{opacity:1}100%{opacity:0;transform:scaleY(1.035)}}
+@keyframes hearth-fish-alert-stand{0%{opacity:0;transform:scaleY(.95)}8%{opacity:1}43%{opacity:1;transform:scaleY(1.014)}85%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .hearth-attention-descent{display:none;}
+ [data-fish-attention] .hearth-attention-brace,[data-fish-attention] .hearth-attention-mark,[data-fish-attention] .hearth-attention-impact,[data-fish-attention] .hearth-attention-shadow{animation:none;}
+}
+

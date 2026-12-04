@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop-poc",
+  "description": "Minimal least-privilege capability for wallpaper and pet archive layers",
+  "windows": ["wall-v7", "entries-v7", "popup-v7", "keys-v9", "imp-v10"],
+  "permissions": ["core:default"]
+}

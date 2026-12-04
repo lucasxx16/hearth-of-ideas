@@ -1,0 +1,104 @@
+{
+  "referenceRoomSHA256": "02f4e2e659640445d40a78de0f494a9025e23cd82c8f4d876fd1a9daeb871b27",
+  "files": [
+    {
+      "file": "room-chest.webm",
+      "source": "R01-Chest",
+      "source_sha256": "c6e10101daf8a2fc301b203b702d6a45b9c7ee22e05ef2c451455b9406b61695",
+      "sha256": "6b90cd2c1408ce5ab79615a3c08161d64040d3233a10c2cf40581198e48e3645",
+      "size": 97128,
+      "frames": 69,
+      "fps": 24
+    },
+    {
+      "file": "room-fireplace.webm",
+      "source": "R03-Fireplace",
+      "source_sha256": "5b9b271849416f896bac1a11223b4cdb1ddadc49469053f11729f87e611dc9ec",
+      "sha256": "b37fba55ea940ed7c9e681fc15ccc09fd01e453e88cbccd1f1b6df034501ff8b",
+      "size": 135204,
+      "frames": 71,
+      "fps": 24
+    },
+    {
+      "file": "room-journal.webm",
+      "source": "R04-Journal",
+      "source_sha256": "66f135841b38564db481a5b30cdb3899ff1337d6f3a4f2736ade53f76ea4724d",
+      "sha256": "cc0a67f7b34613482f2910a0550f0d4de706f10667a9252452eb75651331a077",
+      "size": 122794,
+      "frames": 69,
+      "fps": 24
+    },
+    {
+      "file": "room-window.webm",
+      "source": "R05-Window",
+      "source_sha256": "06c2f1156d31b9906a9cf07839b2a5d102152597720848e545d63526417958a1",
+      "sha256": "61171a79394586247b3dede46a3b9dc4b195c364ab520111f387dcfedbe1da20",
+      "size": 195027,
+      "frames": 47,
+      "fps": 24
+    },
+    {
+      "file": "wardrobe-default.webm",
+      "source": "W01-default",
+      "source_sha256": "bcf0e11ae4137dad133d696b152fb54274fd93abddfd7821d4b2ea99840a02f3",
+      "sha256": "303a8276bff1639286f68608b60ed4431a0d593966485bf35f0f58c6b76eabff",
+      "size": 565719,
+      "frames": 70,
+      "fps": 24
+    },
+    {
+      "file": "wardrobe-pi.webm",
+      "source": "W02-pi",
+      "source_sha256": "38b7d2a2fa3ecfbb1e486f7c141c5f0654ef251954cb10a18d0d56ebe3e88a5e",
+      "sha256": "56ffaf8361a7927a04cecf4f04a31abf72dca1b35014e3786f200737a914ac06",
+      "size": 679290,
+      "frames": 70,
+      "fps": 24
+    },
+    {
+      "file": "wardrobe-claude-code.webm",
+      "source": "W03-claude-code",
+      "source_sha256": "b2601d87d7ffb821d6fc0fb5df3cf79669f5c7d06baf392f2718acf6329ec6a9",
+      "sha256": "664035d8f4ebf5694b3e57f0e7c82fdffa59bdd775efe36735f1fe7d61beae81",
+      "size": 613210,
+      "frames": 70,
+      "fps": 24
+    },
+    {
+      "file": "wardrobe-codex-cli.webm",
+      "source": "W04-codex-cli",
+      "source_sha256": "052459b5e2d57c8fb2ceb2fc504dc312534516bab0ee34bbc1d9fc22e6e9dc82",
+      "sha256": "256c2fc04f5cdd560c4e89eba0e29f7f62b4ac37a183eb7b806e27124d91cebe",
+      "size": 651545,
+      "frames": 70,
+      "fps": 24
+    },
+    {
+      "file": "wardrobe-codex-desktop.webm",
+      "source": "W05-codex-desktop",
+      "source_sha256": "34c7ddc1250dadda7cee08a5bd236f1ac706a55ed9a5877255090a199d9592a4",
+      "sha256": "f13dfc03009b95e335481e2bf571f30fe534c1748d842789ef26428beb683387",
+      "size": 548217,
+      "frames": 70,
+      "fps": 24
+    },
+    {
+      "file": "wardrobe-cursor.webm",
+      "source": "W06-cursor",
+      "source_sha256": "e261e59cd9648933c423f0b94d81091b09d79925719edc16e723a861a0cb1771",
+      "sha256": "d1c98b2f89ffc8ec8cd5a75901b3d2513571e5527392147e8023e1045c7718cc",
+      "size": 571697,
+      "frames": 70,
+      "fps": 24
+    },
+    {
+      "file": "wardrobe-kiro.webm",
+      "source": "W07-kiro",
+      "source_sha256": "ad1138278ad8ca2641230c36d1c90355d98f13cf87629af281cc4d3006a135cc",
+      "sha256": "3f6c388d4676dea7d1228576b1a59f2599c76b34808804f436d7d38f6392bb7a",
+      "size": 591293,
+      "frames": 70,
+      "fps": 24
+    }
+  ]
+}

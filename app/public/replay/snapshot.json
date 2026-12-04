@@ -1,0 +1,19 @@
+[
+  {
+    "event_id": "archive:T-ARXIV-01-C1:score",
+    "type": "research.completed",
+    "timestamp": "2026-10-30T04:04:24+00:00",
+    "message": "Historical Deeplurk discovery, adapted from a rule-score archive entry. Timestamp is the score record time; no human review or live research is implied.",
+    "artifact": {
+      "run_id": "DL-20261030-A",
+      "candidate_id": "T-ARXIV-01-C1",
+      "title": "An end-to-end framework for uncertainty-aware validation of generative models",
+      "summary": "This candidate investigates how to account for finite-training-set uncertainty when testing a fitted generative density model, rather than treating the fitted model as exact.",
+      "source_url": "https://arxiv.org/abs/2610.37398",
+      "verdict": "pending",
+      "verdict_reason": "Archive contains a rule-based score only. Human review: NOT_REVIEWED; decision UNKNOWN. No accept/reject decision, numeric scorer output, or prior-work check is recorded.",
+      "timestamp": "2026-10-30T04:04:24+00:00",
+      "is_replay": true
+    }
+  }
+]

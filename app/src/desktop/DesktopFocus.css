@@ -1,0 +1,71 @@
+ .hearth-focus-heading {border-bottom:1px solid var(--leaf-rule);padding-bottom:12px;margin-bottom:9px;}
+.hearth-focus .hearth-focus-clock {padding:10px 12px;}
+.hearth-focus .hearth-focus-clock time {font-size:34px;}
+.hearth-focus .hearth-focus-quiet {margin-top:12px;}
+.hearth-focus-entry.room-waymark {display:flex;align-items:center;justify-content:center;gap:5px;color:#f4deae;
+ border:1px solid #a38259;border-radius:6px;background:linear-gradient(#594031,#3b2a23);
+ box-shadow:inset 0 0 0 2px #c5995b30,0 2px 3px #201008a8;font:600 14px/1 "Segoe UI","Microsoft YaHei UI",sans-serif;}
+.hearth-focus-entry.room-waymark:hover {background:#624735;}
+.hearth-focus-entry .hearth-focus-sigil {width:17px;height:17px;stroke:currentColor;}
+
+.hearth-focus-sigil { width:20px;height:20px;fill:none;stroke:#87623c;stroke-width:1.2;stroke-linecap:round; }
+.hearth-focus-clock { display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:5px 0 6px;
+ background:#faf1d9;border:1px solid #c8a477;border-radius:4px;padding:4px 9px;color:#62412d; }
+.hearth-focus-clock time { font:600 27px/1.2 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.035em;color:#4b2e22; }
+.hearth-focus-clock span { font-size:12px; }
+.hearth-focus-modes { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px; }
+.hearth-focus-modes button { border:1px solid #ad8768;border-radius:4px;color:#583b2b;background:#fbedd9;padding:3px 2px;
+ min-height:31px;font-size:11px;line-height:1.18;font-weight:600; }
+.hearth-focus-modes button:hover { background:#efd9b4; }
+.hearth-focus-modes button[aria-pressed=true] { background:#684438;color:#fff0c9;border-color:#573329; }
+.hearth-focus-quiet { display:flex;align-items:flex-start;gap:6px;margin:6px 0 0;font-size:11px;cursor:pointer;color:#684633; }
+ .hearth-focus-quiet { text-align:left; }
+.hearth-focus-track { position:relative; flex:none; width:22px;height:13px;border:1px solid #916a4b;border-radius:8px;background:#ead7b7; }
+.hearth-focus-track::before { content:"";position:absolute;left:2px;top:2px;width:7px;height:7px;border-radius:50%;background:#735039; }
+.hearth-focus-quiet[aria-checked=true] .hearth-focus-track { background:#8b553e; }
+.hearth-focus-quiet[aria-checked=true] .hearth-focus-track::before { left:11px;background:#ffe8bc; }
+.hearth-focus-compact { position:absolute;left:1423px;top:83px;translate:-50% 0;margin:0;min-width:110px;
+ color:#f0d6aa;background:#302115e8;border-color:#9a7658;padding:4px 9px;box-shadow:0 2px 3px #1d100770;pointer-events:none; }
+.hearth-focus-compact time { color:#ffdf9d;font-size:17px; }
+
+.hearth-daybook-entry.room-waymark { font-size:13px; gap:4px; background:linear-gradient(#5b3d2e,#3a2720); }
+.hearth-daybook-entry:hover { background:#694a36; }
+.hearth-daybook-entry svg { width:16px;height:16px;flex:none; }
+.hearth-daybook-entry i { position:absolute;width:7px;height:7px;top:4px;right:5px;border-radius:50%;background:#ffdf9c;box-shadow:0 0 7px #ffba6a; }
+
+/* The archive dragon peeks over the daybook once the fish brings her packet. */
+.hearth-daybook-courier { position:absolute;left:755px;top:380px;width:194px;height:145px;pointer-events:none;
+ filter:drop-shadow(0 4px 3px #241205a8);animation:hearth-courier-peek .22s ease-out both;}
+.hearth-daybook-courier img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.hearth-courier-asleep {animation:hearth-courier-stir .55s .35s ease-out reverse both;}
+.hearth-courier-awake {animation:hearth-courier-stir .55s .35s ease-out both;}
+@keyframes hearth-courier-peek {from{opacity:0;transform:translateY(7px)}}
+@keyframes hearth-courier-stir {from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce) {
+ .hearth-daybook-courier,.hearth-daybook-courier img {animation:none;}
+ .hearth-courier-asleep {display:none;}
+}
+
+.hearth-action-entry.room-waymark { font-size:13px;gap:4px;background:linear-gradient(#594532,#392a21); }
+.hearth-action-entry svg { width:16px;height:16px; flex:none; }
+.hearth-action-entry small {border-radius:7px;background:#dbb780;color:#3c281a;min-width:14px;text-align:center;padding:1px 3px;font-size:10px;}
+.hearth-action-alert.room-waymark {
+ display:grid;place-items:center; border:2px solid #ffde92;border-radius:48% 48% 43% 43%;
+ background:linear-gradient(#ad4634,#74281f);color:#fff1b1;font:800 49px/.9 Georgia,serif;
+ text-shadow:0 2px 0 #511e1a; box-shadow:0 3px 0 #3a201a,0 0 13px #ff913b9c;
+}
+.hearth-action-alert.room-waymark:hover {background:linear-gradient(#bd5944,#8e3728);}
+.hearth-action-alert span { transform:translateY(-1px); }
+
+/* The large mark is an enamel attention seal, pinned to the scene rather than OS chrome. */
+.hearth-action-alert.room-waymark {
+ border:2px solid #c29753;border-radius:13px 13px 16px 16px;
+ background:radial-gradient(ellipse at 40% 15%,#bb6140,#8c382b 66%,#53251e);
+ color:#ffe5a8;box-shadow:inset 0 0 0 2px #693527,inset 0 0 0 3px #d79f627f,0 4px 3px #261208ad;
+}
+.hearth-action-alert.room-waymark::before {
+ content:"";position:absolute;width:6px;height:6px;left:50%;top:4px;
+ translate:-50% 0;border-radius:50%;background:#d8a965;box-shadow:0 1px 0 #4a291d;pointer-events:none;
+}
+.hearth-action-alert.room-waymark:hover {background:radial-gradient(ellipse at 40% 15%,#ce754c,#a04431 66%,#693126);}
+.hearth-action-alert span {transform:translateY(2px);}

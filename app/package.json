@@ -1,0 +1,36 @@
+{
+  "name": "hearth-of-ideas-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "#22 思想壁炉 The Hearth of Ideas — Web prototype (Kiroween 2026)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest --run",
+    "assets:sync": "node scripts/assets-sync.mjs"
+  },
+  "dependencies": {
+    "motion": "^14.14.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.0",
+    "fast-check": "^4.10.3",
+    "jsdom": "^31.0.1",
+    "playwright-core": "^1.65.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

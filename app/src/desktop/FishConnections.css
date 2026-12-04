@@ -1,0 +1,19 @@
+.hearth-fish-cast{position:absolute;inset:0;z-index:64;pointer-events:none}
+.hearth-fish-spot{position:absolute;width:0;height:0}
+.hearth-fish-pose{position:absolute;bottom:0;left:0;translate:-50% 0;transform-origin:center bottom;filter:drop-shadow(0 4px 4px #21142a9e)}
+.hearth-fish-pose img{display:block;width:100%;max-width:none;user-select:none}
+[data-fish-tier="0"] .hearth-fish-pose img{transform:scaleX(-1)}
+.hearth-fish-source-mark{position:absolute;z-index:18;isolation:isolate}
+.hearth-fish-source-mark img,.hearth-fish-source-mark i{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hearth-fish-source-mark img{filter:drop-shadow(0 2px 3px #211126b2)}
+.hearth-fish-source-mark i{background:var(--fish-hue);mask-position:center;mask-repeat:no-repeat;mask-size:contain;mix-blend-mode:color}
+[data-fish-phase="leaving"] .hearth-fish-pose{animation:hearth-source-leave 1.8s ease-in-out both}
+.hearth-fish-pose img.hearth-fish-depart-2{position:absolute;inset:0;animation:hearth-source-wave .5s steps(1,end) infinite}
+[data-fish-phase="done"] .hearth-fish-pose{animation:hearth-source-done .7s ease-out both}
+.hearth-fish-success{position:absolute;color:#ffe29a;font-size:44px;line-height:1;right:12%;top:0;text-shadow:0 0 12px #f6b67a;animation:hearth-source-star .8s ease-out both}
+@keyframes hearth-source-leave{0%,45%{transform:none;opacity:1}100%{transform:translate(60px,-170px) scale(.85);opacity:0}}
+@keyframes hearth-source-wave{0%{opacity:0}50%{opacity:1}}
+@keyframes hearth-source-done{35%{transform:translateY(-17px)}75%{transform:translateY(2px)}}
+@keyframes hearth-source-star{0%{opacity:0;transform:scale(.55)}30%,74%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+@media(prefers-reduced-motion:reduce){.hearth-fish-pose,.hearth-fish-depart-2,.hearth-fish-success{animation:none!important}[data-fish-phase="leaving"]{visibility:hidden}}[data-fish-phase="waiting"] .hearth-fish-pose{animation:hearth-stack-settle 580ms ease-out both}
+@keyframes hearth-stack-settle{0%{transform:translate(42px,-180px) rotate(165deg);opacity:0}22%{opacity:1}82%{transform:translateY(0) rotate(0)}100%{transform:none;opacity:1}}

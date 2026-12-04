@@ -1,0 +1,26 @@
+.dragon-idle-flame,.dragon-idle-ring {
+  position:absolute; right:0; bottom:0; opacity:0; overflow:visible;
+}
+.dragon-idle-flame {
+  transform-origin:right 73%;
+  filter:drop-shadow(0 0 5px #ffae68a8);
+  animation:dragon-idle-flame .62s ease-out .12s both;
+}
+.dragon-idle-ring {
+  transform-origin:right bottom;
+  filter:drop-shadow(0 0 3px #e5c7fb72);
+  animation:dragon-idle-ring 2.3s ease-out .65s both;
+}
+@keyframes dragon-idle-flame {
+  0% { opacity:0; transform:scale(.18) translateY(8px) }
+  24% { opacity:1; transform:scale(1.17) translateY(6px) }
+  66% { opacity:.92; transform:scale(.94) translate(-4px,3px) }
+  100% { opacity:0; transform:scale(.48) translate(-24px,-12px) }
+}
+@keyframes dragon-idle-ring {
+  0% { opacity:0; transform:translate(-12px,3px) rotate(16deg) scale(.16,.26) }
+  20% { opacity:.94; transform:translate(-22px,-15px) rotate(16deg) scale(.51,.57) }
+  51% { opacity:.88; transform:translate(-43px,-43px) rotate(12deg) scale(.84,.76) }
+  73% { opacity:.68; transform:translate(-58px,-60px) rotate(9deg) scale(.96,.84) }
+  100% { opacity:0; transform:translate(-75px,-80px) rotate(6deg) scale(1.14,.94) }
+}

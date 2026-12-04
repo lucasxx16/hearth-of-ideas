@@ -1,0 +1,80 @@
+/* Both layers stay passive except the authored furniture regions. The hint is
+   painted by the wallpaper, not by the clipped Windows input overlay. */
+.hearth-purpose{
+ position:absolute;z-index:80;pointer-events:none;white-space:nowrap;
+ background:#281b25f2;color:#fff0ce;border:1px solid #c6a46e90;border-radius:4px;
+ padding:4px 8px;box-shadow:0 2px 9px #170f18aa;
+ font:600 16px/1.22 "Segoe UI","Microsoft YaHei UI",sans-serif;
+}
+.hearth-object-corridor {--object-shape:polygon(4% 100%,0 44%,13% 15%,36% 0,62% 0,89% 17%,100% 45%,98% 100%);}
+.hearth-object-basket {--object-shape:polygon(4% 12%,87% 0,98% 25%,94% 90%,70% 100%,22% 96%);}
+.hearth-object-vault {--object-shape:polygon(1% 34%,17% 7%,42% 0,89% 11%,99% 35%,96% 89%,65% 100%,2% 88%);}
+.hearth-object-ledger {--object-shape:inset(1% round 3px);}
+
+.desktop-folio.desktop-folio-paper[data-archive-edition] {
+ --leaf-ink:#34263b;--leaf-muted:#67586e;--leaf-rule:#82718c55;--ink-accent:#634773;
+ --arch-night:#30243e;--arch-binding:#4a3356;--arch-paper:#f8eeda;--arch-brass:#dfb983;
+ border:1px solid #422d4c;border-radius:8px 14px 14px 8px;
+ background:linear-gradient(90deg,#533b60 0 7px,#9b73a0 7px 8px,#ead9c8 8px 10px,transparent 10px),
+ radial-gradient(ellipse at 100% 0%,#ead8e5 0%,transparent 61%),linear-gradient(115deg,#f7eedb,#f6ebdf 65%,#e9d8d3);
+ box-shadow:inset -2px 0 #d9c2b7,inset -5px 0 #b08e9c44;
+}
+.desktop-folio[data-archive-edition] .archive-leaf{padding:14px 15px 10px 22px;}
+.desktop-folio[data-archive-edition] .archive-leaf-head{
+ padding:9px 9px 9px 11px;min-height:60px;margin:0;border:1px solid #bd946777;border-radius:5px 10px 4px 4px;
+ color:#f8e3bc; background:radial-gradient(ellipse at 96% -40%,#785987,#382940 68%);
+ grid-template-columns:33px minmax(0,1fr) 31px;gap:8px;
+}
+.desktop-folio[data-archive-edition] .archive-leaf-head h1{font-size:21px;color:#fbead4;}
+.desktop-folio[data-archive-edition] .archive-leaf-kicker{color:#e9c59c;font-size:9px;letter-spacing:.14em;}
+.desktop-folio[data-archive-edition] .archive-edition-stars{color:#f3cb9e;opacity:.52;top:-2px;right:35px;}
+.desktop-folio[data-archive-edition] .archive-edition-seal{
+ width:32px;height:32px;background:#eed2a413;border-color:#dbb886b0; box-shadow:none;color:#f6d5a5;
+}
+.desktop-folio[data-archive-edition] .archive-leaf-close{
+ width:30px;height:30px;align-self:center;color:#f0d7ba;border:1px solid #d3ae7f73;background:#1a14294d;
+}
+.desktop-folio[data-archive-edition] .archive-leaf-close:hover{background:#6b4f73;color:#fff;}
+.desktop-folio[data-archive-edition] .archive-section-nav{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+ background:#654b6a19;border:1px solid #8f70955c;border-top:0;border-radius:0 0 6px 6px;padding:5px;
+}
+.desktop-folio[data-archive-edition] .archive-section-nav button{
+ display:flex;align-items:center;justify-content:center;gap:5px;min-height:33px;
+ min-width:0;padding:3px 3px;border:1px solid transparent;border-radius:4px;color:#51385d;
+ background:transparent;font-size:12px;white-space:normal;
+}
+.archive-section-nav svg{flex:none;width:15px;height:15px;}
+.desktop-folio[data-archive-edition] .archive-section-nav button:hover{background:#87629324;}
+.desktop-folio[data-archive-edition] .archive-section-nav button[aria-pressed=true]{
+ background:#fdf0da; border-color:#ae90a4;box-shadow:0 1px 1px #61435d25;color:#452e52;
+}
+.archive-collection-caption{
+ color:var(--leaf-muted);margin:9px 0 0;font:600 11px/1.2 "Segoe UI","Microsoft YaHei UI",sans-serif;
+ letter-spacing:.035em;
+}
+.desktop-folio[data-archive-edition] .archive-leaf-tools{margin:6px 0 4px;}
+.desktop-folio[data-archive-edition] .archive-leaf-search{background:#fffaf0;}
+.desktop-folio[data-archive-edition] .archive-leaf-tab{background:#ece0eb;}
+.desktop-folio[data-archive-edition] .archive-leaf-scroll{background:#fff8e9;border-color:#9b7ba150;}
+.desktop-folio[data-archive-edition] .archive-leaf-scroll:hover{background:#fffcf4;}
+.desktop-folio[data-archive-edition] .archive-leaf-scroll-title{font-size:15px;}
+.desktop-folio[data-archive-edition] .archive-session-note{margin:0 0 8px;}
+.desktop-folio[data-archive-edition] .archive-sections-body{margin-top:9px;}
+.desktop-folio[data-archive-edition] .archive-sessions h2{
+ color:#493254;padding-bottom:4px;border-bottom:1px solid var(--leaf-rule);
+}
+.desktop-folio[data-archive-edition] .archive-session-list li{
+ background:#fff7e7;border:1px solid #9b7ba153;border-left:3px solid #835f8b;
+}
+.desktop-folio[data-archive-edition] .archive-session-actions button{
+ background:#f1e5eb;color:#533961;border-color:#aa89aa;
+}
+.desktop-folio[data-archive-edition] .archive-session-actions button:hover{background:#e5d3e9;}
+.desktop-folio[data-archive-edition] .archive-leaf-foot button{padding:4px 8px;background:transparent;}
+@media(max-height:340px){
+ .desktop-folio[data-archive-edition] .archive-leaf{padding-top:8px;}
+ .desktop-folio[data-archive-edition] .archive-leaf-head{min-height:49px;padding-block:6px;}
+ .desktop-folio[data-archive-edition] .archive-section-nav button{min-height:28px;}
+}
+

@@ -1,0 +1,16 @@
+build-output/
+app/node_modules/
+app/dist/
+app/src-tauri/target/
+app/src-tauri/gen/
+*.exe
+*.dll
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.pfx
+*.pem
+.env
+.env.*
+__pycache__/

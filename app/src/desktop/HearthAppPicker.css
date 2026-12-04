@@ -1,0 +1,14 @@
+.archive-settings .hearth-watch-leaf{
+ --book-ink:var(--leaf-ink);--book-muted:var(--leaf-muted);
+ margin-top:8px;
+}
+.hearth-app-picker{color:var(--leaf-muted);display:grid;gap:5px;font-size:12px;font-weight:650;}
+.hearth-app-picker select{
+ width:100%;background:#fff1d7;border:1px solid #b08b61;border-radius:5px;color:#523724;
+ min-height:37px;padding:5px 8px;font:inherit;cursor:pointer;
+}
+.hearth-app-picker select:focus-visible{outline:2px solid #835739;outline-offset:2px;}
+.hearth-settings-backend-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;}
+.hearth-settings-backend-buttons button{background:#724b33;border:1px solid #5c3a2a;color:#fff0cb;min-height:31px;border-radius:4px;padding:5px 10px;font-size:12px;font-weight:600;}
+.hearth-settings-backend-buttons button:hover{background:#8a5d3e;}
+

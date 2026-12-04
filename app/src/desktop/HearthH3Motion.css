@@ -1,0 +1,11 @@
+.hearth-h3-prop,.hearth-h3-transition{position:absolute;inset:0;pointer-events:none}
+.hearth-h3-prop{z-index:3}
+.hearth-h3-transition{z-index:50;animation:hearth-h3-transition var(--h3-exit) ease-in both}
+.hearth-h3-hall{position:absolute;inset:0;width:100%;height:100%}
+.hearth-h3-prop-video{position:absolute;max-width:none;opacity:0}
+[data-h3-playing] .hearth-h3-prop-video{opacity:1}
+.hearth-h3-wardrobe{position:absolute;left:50%;transform:translateX(-50%);height:auto;max-width:none;pointer-events:none;opacity:0}
+.hearth-h3-wardrobe[data-h3-playing=true]{opacity:1}
+.hearth-fish-pose:has(.hearth-h3-wardrobe[data-h3-playing=true]) > img{visibility:hidden}
+@keyframes hearth-h3-transition{0%,55%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hearth-h3-prop,.hearth-h3-transition,.hearth-h3-wardrobe{display:none}}
